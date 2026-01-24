@@ -1,2 +1,2 @@
 # NLCS-News-Network-final
-# all the newspaper stuff for webstie edit here
+# make changes and edit the website here
