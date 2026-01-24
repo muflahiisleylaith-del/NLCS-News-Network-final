@@ -12,41 +12,58 @@
         }
 
         body {
-            font-family: 'Georgia', serif;
-            background: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
             padding: 20px;
+            min-height: 100vh;
         }
 
         .newspaper {
             max-width: 1200px;
             margin: 0 auto;
             background: white;
-            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border-radius: 12px;
+            overflow: hidden;
         }
 
         .header {
-            background: #1a1a4d;
+            background: linear-gradient(135deg, #1a1a4d 0%, #2c2c5e 100%);
             color: white;
-            padding: 30px;
+            padding: 40px 30px;
             text-align: center;
-            border-bottom: 4px solid #c8102e;
+            position: relative;
+        }
+
+        .header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #c8102e 0%, #ff4757 100%);
         }
 
         .header h1 {
-            font-size: 3em;
-            font-family: 'Times New Roman', serif;
-            margin-bottom: 5px;
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
         }
 
         .header .subtitle {
-            font-size: 1.1em;
-            font-style: italic;
-            margin-top: 10px;
+            font-size: 1em;
+            font-weight: 300;
+            opacity: 0.9;
+            margin-top: 8px;
         }
 
         .header .date {
             font-size: 0.9em;
-            margin-top: 10px;
+            margin-top: 12px;
+            opacity: 0.8;
+            font-weight: 300;
         }
 
         .login-screen {
@@ -68,40 +85,53 @@
 
         .login-box {
             background: white;
-            padding: 40px;
-            border-radius: 10px;
+            padding: 45px;
+            border-radius: 16px;
             max-width: 400px;
             width: 90%;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
         .login-box h2 {
             color: #1a1a4d;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             text-align: center;
+            font-weight: 600;
         }
 
         .login-box input {
             width: 100%;
-            padding: 12px;
+            padding: 14px 16px;
             margin-bottom: 15px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
             font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .login-box input:focus {
+            outline: none;
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
         }
 
         .login-box button {
             width: 100%;
-            padding: 12px;
-            background: #1a1a4d;
+            padding: 14px;
+            background: linear-gradient(135deg, #1a1a4d 0%, #2c2c5e 100%);
             color: white;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             font-size: 1em;
+            font-weight: 500;
             cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 26, 77, 0.2);
         }
 
         .login-box button:hover {
-            background: #2c2c5e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 26, 77, 0.3);
         }
 
         .login-error {
@@ -122,23 +152,33 @@
         }
 
         .login-button-container {
-            background: #2c2c5e;
-            padding: 15px;
-            text-align: center;
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
         }
 
         .login-button-container button {
-            background: #c8102e;
+            background: rgba(26, 26, 77, 0.9);
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 12px 20px;
             cursor: pointer;
-            border-radius: 5px;
-            font-size: 0.9em;
+            border-radius: 25px;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(10px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
 
         .login-button-container button:hover {
-            background: #a00d24;
+            background: rgba(26, 26, 77, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
         }
 
         .admin-panel .left-buttons {
@@ -171,30 +211,35 @@
         }
 
         .nav-tabs {
-            background: #2c2c5e;
+            background: #f8f9fa;
             padding: 0;
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
+            border-bottom: 1px solid #e0e0e0;
         }
 
         .nav-tabs button {
-            background: #2c2c5e;
-            color: white;
+            background: transparent;
+            color: #555;
             border: none;
-            padding: 15px 20px;
+            padding: 18px 24px;
             cursor: pointer;
             font-size: 0.9em;
-            transition: background 0.3s;
-            border-right: 1px solid #1a1a4d;
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            font-weight: 500;
         }
 
         .nav-tabs button:hover {
-            background: #c8102e;
+            color: #c8102e;
+            background: rgba(200, 16, 46, 0.05);
         }
 
         .nav-tabs button.active {
-            background: #c8102e;
+            color: #c8102e;
+            border-bottom-color: #c8102e;
+            background: rgba(200, 16, 46, 0.05);
         }
 
         .content {
@@ -213,25 +258,30 @@
         .section h2 {
             color: #1a1a4d;
             font-size: 2em;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 3px solid #c8102e;
+            margin-bottom: 25px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid #f0f0f0;
+            font-weight: 600;
         }
 
         .add-button {
-            background: #1a1a4d;
+            background: linear-gradient(135deg, #1a1a4d 0%, #2c2c5e 100%);
             color: white;
             border: none;
-            padding: 10px 20px;
+            padding: 12px 24px;
             cursor: pointer;
-            border-radius: 5px;
-            margin-bottom: 20px;
-            font-size: 1em;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            font-size: 0.95em;
+            font-weight: 500;
             display: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(26, 26, 77, 0.2);
         }
 
         .add-button:hover {
-            background: #2c2c5e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 26, 77, 0.3);
         }
 
         .add-button.visible {
@@ -243,28 +293,38 @@
         }
 
         .article-item {
-            background: #f8f8f8;
-            padding: 20px;
-            margin-bottom: 15px;
-            border-left: 4px solid #1a1a4d;
-            border-radius: 5px;
+            background: #ffffff;
+            padding: 25px;
+            margin-bottom: 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+        }
+
+        .article-item:hover {
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+            transform: translateY(-2px);
         }
 
         .article-item h3 {
             color: #1a1a4d;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
+            font-weight: 600;
+            font-size: 1.4em;
         }
 
         .article-item .meta {
-            color: #666;
+            color: #888;
             font-size: 0.9em;
-            font-style: italic;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-weight: 400;
         }
 
         .article-item p {
-            line-height: 1.6;
+            line-height: 1.7;
             margin-bottom: 15px;
+            color: #444;
         }
 
         .article-actions {
@@ -277,22 +337,29 @@
         }
 
         .article-actions button {
-            background: #c8102e;
+            background: linear-gradient(135deg, #c8102e 0%, #ff4757 100%);
             color: white;
             border: none;
-            padding: 8px 16px;
+            padding: 8px 18px;
             cursor: pointer;
-            border-radius: 3px;
+            border-radius: 6px;
             margin-right: 10px;
-            font-size: 0.9em;
-        }
-
-        .article-actions button.delete {
-            background: #666;
+            font-size: 0.85em;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
 
         .article-actions button:hover {
-            opacity: 0.8;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(200, 16, 46, 0.3);
+        }
+
+        .article-actions button.delete {
+            background: linear-gradient(135deg, #666 0%, #888 100%);
+        }
+
+        .article-actions button.delete:hover {
+            box-shadow: 0 4px 12px rgba(102, 102, 102, 0.3);
         }
 
         .modal {
@@ -316,17 +383,20 @@
 
         .modal-content {
             background: white;
-            padding: 30px;
-            border-radius: 10px;
+            padding: 35px;
+            border-radius: 16px;
             max-width: 600px;
             width: 100%;
             max-height: 90vh;
             overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
         }
 
         .modal-content h3 {
             color: #1a1a4d;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
+            font-size: 1.6em;
+            font-weight: 600;
         }
 
         .form-group {
@@ -344,11 +414,20 @@
         .form-group textarea,
         .form-group select {
             width: 100%;
-            padding: 10px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 12px 16px;
+            border: 2px solid #e8e8e8;
+            border-radius: 8px;
             font-family: inherit;
             font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #c8102e;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.1);
         }
 
         .form-group textarea {
@@ -364,21 +443,33 @@
         }
 
         .form-actions button {
-            padding: 10px 20px;
+            padding: 12px 28px;
             border: none;
-            border-radius: 5px;
+            border-radius: 8px;
             cursor: pointer;
             font-size: 1em;
+            font-weight: 500;
+            transition: all 0.3s ease;
         }
 
         .form-actions .save {
-            background: #1a1a4d;
+            background: linear-gradient(135deg, #1a1a4d 0%, #2c2c5e 100%);
             color: white;
+            box-shadow: 0 4px 12px rgba(26, 26, 77, 0.2);
+        }
+
+        .form-actions .save:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(26, 26, 77, 0.3);
         }
 
         .form-actions .cancel {
-            background: #ddd;
-            color: #333;
+            background: #f0f0f0;
+            color: #555;
+        }
+
+        .form-actions .cancel:hover {
+            background: #e0e0e0;
         }
 
         .empty-state {
@@ -436,7 +527,7 @@
 
     <div class="newspaper">
         <div class="header">
-            <h1>The Nicholson Chronicle</h1>
+            <h1>North London Collegiate News Network</h1>
             <div class="subtitle">NLCS Dubai Official School Newspaper</div>
             <div class="date" id="currentDate"></div>
         </div>
